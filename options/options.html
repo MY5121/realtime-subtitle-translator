@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="options.css">
+  <title>实时双语字幕 · 设置</title>
+</head>
+<body>
+  <main class="wrap">
+    <header class="page-head">
+      <img src="../icons/icon-48.png" alt="" width="30" height="30">
+      <div>
+        <h1>实时双语字幕 · 设置</h1>
+        <p class="sub">全部使用你自己填写的 API：语音识别（STT）+ 大模型翻译。无免费/零 Key 链路。</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>通用</h2>
+      <div class="grid">
+        <label class="fld">
+          <span>语音识别引擎（STT）</span>
+          <select id="sttProvider">
+            <option value="deepgram">Deepgram 流式（延迟最低，需 Deepgram Key）</option>
+            <option value="whisper">Whisper · OpenAI 兼容（只需一套 Key，延迟略高）</option>
+          </select>
+        </label>
+        <label class="fld">
+          <span>源语言（说话语言）</span>
+          <select id="sourceLang">
+            <option value="ja">日语</option>
+            <option value="en">英语</option>
+            <option value="auto">自动检测</option>
+          </select>
+        </label>
+        <label class="fld">
+          <span>译为目标语言</span>
+          <select id="targetLang">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>语音识别 · Deepgram（流式，低延迟）</h2>
+      <p class="muted">仅当上面选择 Deepgram 时使用。到
+        <a href="https://console.deepgram.com/signup" target="_blank" rel="noopener">console.deepgram.com</a> 注册获取 API Key。</p>
+      <div class="grid">
+        <label class="fld"><span>Deepgram API Key</span>
+          <input type="password" id="deepgramApiKey" placeholder="粘贴 Deepgram API Key" autocomplete="off"></label>
+        <label class="fld"><span>识别模型</span>
+          <select id="deepgramModel">
+            <option value="nova-2">nova-2（推荐，日/英）</option>
+            <option value="nova-3">nova-3（最新）</option>
+            <option value="nova-2-general">nova-2-general</option>
+          </select></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>语音识别 · Whisper（OpenAI 兼容，分片上传）</h2>
+      <p class="muted">仅当上面选择 Whisper 时使用。填 OpenAI 或任意兼容服务（DeepSeek 不支持语音；可用 OpenAI / Groq / SiliconFlow(Qwen) / 自建等）。</p>
+      <div class="grid">
+        <label class="fld"><span>Base URL（到 /v1 为止）</span>
+          <input type="text" id="whisperBaseUrl" placeholder="https://api.openai.com/v1" autocomplete="off"></label>
+        <label class="fld"><span>API Key</span>
+          <input type="password" id="whisperApiKey" placeholder="sk-..." autocomplete="off"></label>
+        <label class="fld"><span>模型名</span>
+          <input type="text" id="whisperModel" placeholder="whisper-1" autocomplete="off"></label>
+        <label class="fld"><span>分片时长：<b id="chunkVal">4</b> 秒（越短延迟越低，但请求更频繁）</span>
+          <input type="range" id="whisperChunkSeconds" min="2" max="10" step="1"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>翻译 · 大模型（OpenAI 兼容）</h2>
+      <p class="muted">把识别出的文字翻译成目标语言。填 OpenAI 或任意 OpenAI 兼容接口（如 DeepSeek、Qwen、Kimi、本地 vLLM/Ollama 的 OpenAI 端点等）。</p>
+      <div class="grid">
+        <label class="fld"><span>Base URL（到 /v1 为止）</span>
+          <input type="text" id="llmBaseUrl" placeholder="https://api.openai.com/v1" autocomplete="off"></label>
+        <label class="fld"><span>API Key</span>
+          <input type="password" id="llmApiKey" placeholder="sk-..." autocomplete="off"></label>
+        <label class="fld"><span>模型名</span>
+          <input type="text" id="llmModel" placeholder="gpt-4o-mini" autocomplete="off"></label>
+        <label class="fld"><span>温度：<b id="tempVal">0.2</b></span>
+          <input type="range" id="llmTemperature" min="0" max="1" step="0.1"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>字幕显示</h2>
+      <div class="grid">
+        <label class="fld check">
+          <input type="checkbox" id="bilingual"><span>显示原文 + 译文（双语对照）</span>
+        </label>
+        <label class="fld"><span>字号：<b id="fontSizeVal">22</b> px</span>
+          <input type="range" id="fontSize" min="14" max="44" step="1"></label>
+        <label class="fld"><span>同屏保留行数：<b id="maxLinesVal">3</b></span>
+          <input type="range" id="maxLines" min="1" max="8" step="1"></label>
+        <label class="fld"><span>背景不透明度：<b id="opacityVal">0.85</b></span>
+          <input type="range" id="opacity" min="0.2" max="1" step="0.05"></label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="btn-primary">保存设置</button>
+      <button id="reset" class="btn-ghost">恢复默认</button>
+      <span id="saveMsg" class="save-msg"></span>
+    </div>
+
+    <section class="card tips">
+      <h2>使用提示</h2>
+      <ul>
+        <li>在视频/直播页点扩展图标 → 选语言 → 「开始字幕」，右下角出现可拖动/缩放的悬浮字幕窗。</li>
+        <li><b>Deepgram</b>：延迟最低，适合连续说话的视频/直播；按分钟计费，需单独 Key。</li>
+        <li><b>Whisper</b>：只需一套 OpenAI 兼容 Key，省钱、可用国产/本地模型；按分片识别，延迟约分片时长 + 网络（默认 4 秒分片 ≈ 1~2 秒延迟）。</li>
+        <li>所有 Key 仅保存在本机浏览器 <code>chrome.storage.local</code>，只会发送到你填写的对应服务。</li>
+      </ul>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

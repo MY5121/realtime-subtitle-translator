@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Live Translate Subtitles — 实时双语字幕",
+  "version": "2.0.0",
+  "description": "Real-time bilingual subtitles for videos & live streams using your own API keys: streaming STT (Deepgram or OpenAI-compatible Whisper) + LLM translation to Chinese in a floating overlay.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "实时双语字幕",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

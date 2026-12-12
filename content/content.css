@@ -1,0 +1,2 @@
+/* Styles live inside the content script's Shadow DOM for isolation.
+   This file exists so the service worker's insertCSS call has a target. */
